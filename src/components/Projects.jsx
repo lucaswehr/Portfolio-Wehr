@@ -6,23 +6,51 @@ export default function Projects() {
       <div className="max-w-4xl mx-auto px-6">
         <h2 className="text-4xl font-bold text-gray-900 mb-16">Projects</h2>
         
-        <div className="space-y-12">
+        <div className="space-y-8">
           {portfolioData.projects.map((project) => (
-            <div key={project.id} className="pb-12 border-b border-gray-200 last:border-0">
-              <div className="flex gap-8 mb-6">
-                <div className="hidden sm:flex items-center justify-center flex-shrink-0">
+            <article
+              key={project.id}
+              className={project.featured
+                ? "p-6 sm:p-8 bg-gray-100 border border-gray-200"
+                : "pb-8 border-b border-gray-200 last:border-0"}
+            >
+              <div className="flex flex-col sm:flex-row gap-6 sm:gap-8">
+                <div className="hidden sm:flex items-center justify-center flex-shrink-0 w-40 h-40">
                   {project.isImage ? (
                     <div 
                       className="sprite-animation"
-                      style={{marginTop:"-100px", marginRight:"-90px", backgroundImage: `url(${project.image})` }}
+                      style={{ backgroundImage: `url(${project.image})` }}
                     />
                   ) : (
                     <div className="text-5xl text-gray-300">{project.image}</div>
                   )}
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">{project.title}</h3>
-                  <p className="text-gray-700 mb-6 leading-relaxed">{project.description}</p>
+                  {project.featured && (
+                    <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Featured project</p>
+                  )}
+                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-3">
+                    <h3 className={`font-bold text-gray-900 ${project.featured ? "text-3xl" : "text-2xl"}`}>{project.title}</h3>
+                    {project.period && <span className="text-sm text-gray-500">{project.period}</span>}
+                  </div>
+                  {project.subtitle && <p className="font-medium text-gray-700 mb-4">{project.subtitle}</p>}
+                  <p className="text-gray-700 mb-6 leading-relaxed">
+                    {Array.isArray(project.description)
+                      ? project.description.map((part, index) => part.bold
+                        ? <strong key={index} className="font-semibold text-gray-900">{part.text}</strong>
+                        : part.text)
+                      : project.description}
+                  </p>
+
+                  {project.highlights && (
+                    <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                      {project.highlights.map((highlight) => (
+                        <li key={highlight} className="border-l-2 border-gray-900 pl-3 py-1 text-sm font-semibold text-gray-900">
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   
                   <div className="flex flex-wrap gap-2 mb-6">
                     {project.technologies.map((tech) => (
@@ -42,7 +70,7 @@ export default function Projects() {
                   </div>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

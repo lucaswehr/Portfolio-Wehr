@@ -1,25 +1,44 @@
 export const portfolioData = {
   name: "Lucas Wehr",
-  title: "Software Engineering Student & Web Developer",
+  title: "Software Engineering Student | Full-Stack & Game Developer",
   email: "lucas.wehr@wsu.edu",
   phone: "509-601-0556",
   location: "Pullman, WA",
-  bio: "Software Engineering student at Washington State University with a 3.9 GPA. I have experience building and maintaining production full-stack applications as well as proficiency in C++ and Python through my published projects. Seeking Summer 2026 Software Engineering Internship so that I can apply these skills meaningfully.",
+  bio: "Software Engineering student at Washington State University with a 3.9 GPA. I build production full-stack applications and modular C++ games, with features shipped to more than 1,000 employees. Seeking a Summer 2027 Software Engineering Internship.",
   
-  about: `I'm a software engineering student with hands-on experience in full-stack development. I've shipped features used by hundreds of users, worked in Agile team environments, and enjoy designing modular systems that scale. Currently interning as a Web Developer maintaining a production React application used by 120+ freshman students.`,
+  about: `I'm a software engineering student with experience across production software and independent game development. At Schweitzer Engineering Laboratories, I support internal applications used by more than 1,000 employees across six global sites. Outside of work, I spent 1.5 years building and publishing The Last Paladin, a C++ game with a remotely hosted multiplayer server.`,
   
   skills: [
-    { category: "Languages", items: ["JavaScript", "Python", "C/C++", "C#", "SQL"] },
-    { category: "Frontend", items: ["React.js", "HTML/CSS", "Tailwind CSS"] },
-    { category: "Backend", items: ["Flask", "Python", "REST APIs"] },
-    { category: "Databases", items: ["MySQL", "SQLAlchemy", "SQLite"] },
-    { category: "Tools & Platforms", items: ["Git", "VS Code", "Linux", "Heroku", "AWS", "Agile/Scrum"] },
-    { category: "Other", items: ["API Integration", "Data Structures", "Algorithms", "Game Development (SFML, Unity)"] },
+    { category: "Languages", items: ["C/C++", "C#", "Python", "JavaScript", "TypeScript"] },
+    { category: "Frameworks & Web", items: ["React", "Flask", "HTML", "CSS", "Tailwind CSS", "REST APIs"] },
+    { category: "Databases", items: ["MySQL", "PostgreSQL", "SQLite"] },
+    { category: "Tools & Platforms", items: ["Git", "VS Code", "Linux", "SFML", "Unity", "Docker", "Kubernetes", "Azure", "Heroku", "Tableau", "Makefile"] },
+    { category: "Concepts", items: ["Data Structures & Algorithms", "Agile Development", "API Integration", "Game Design", "Prompt Engineering", "Cloud Deployment", "Systems Programming"] },
   ],
   
   projects: [
     {
       id: 1,
+      title: "The Last Paladin",
+      subtitle: "Single-player and multiplayer game",
+      period: "Apr. 2025 – Sep. 2026",
+      featured: true,
+      highlights: ["10,000+ lines of C++", "30+ animated sprites", "100+ downloads"],
+      description: [
+        { text: "I built The Last Paladin on my own over 1.5 years outside of coursework. It has " },
+        { text: "10,000+ lines of C++", bold: true },
+        { text: ", 30+ animated sprites, tile based terrain, and movement with a physics system. I also containerized the multiplayer server with Docker and deployed it to Microsoft " },
+        { text: "Azure", bold: true },
+        { text: ", so players can connect remotely. It is published on itch.io and has 100+ downloads." },
+      ],
+      technologies: ["C++", "SFML", "Docker", "Microsoft Azure", "Multiplayer", "Game Design"],
+      link: "https://lucaswehr.itch.io/the-last-paladin",
+      github: "https://github.com/lucaswehr/The-Last-Paladin",
+      image: "/Portfolio-Wehr/images/Idle.png",
+      isImage: true
+    },
+    {
+      id: 2,
       title: "Interactive Event Map",
       description: "Built a React-based map interface integrating the Ticketmaster API to search and filter live events by city. Implemented MySQL database for caching event data, improving lookup performance by 40%. Added community event creation features, increasing visibility of niche local events by 45%. Currently deployed on Heroku.",
       technologies: ["React", "JavaScript", "MySQL", "Ticketmaster API", "Heroku", "Python"],
@@ -28,26 +47,7 @@ export const portfolioData = {
       image: "🗺️"
     },
     {
-      id: 2,
-      title: "AI Resume Critique Web App",
-      description: "Developed a web application that analyzes resumes for readability, clarity, and grammar using the Cohere AI API. Built backend with Python & Flask, integrated API calls, and created a user-friendly interface with live scoring and detailed AI suggestions for resume improvement.",
-      technologies: ["Python", "Flask", "Cohere AI API", "HTML/CSS", "Jinja2"],
-      link: "#",
-      github: "https://github.com/lucaswehr/AI-Resume-Critique-Web-App",
-      image: "🤖"
-    },
-    {
       id: 3,
-      title: "The Last Paladin",
-      description: "Built a modular game architecture using SFML with 1000+ lines of C++. Features 12+ animated sprites, tile-based terrain, and physics-driven movement. Implemented enemy AI behavior using decision logic for dynamic interactions. Independently developed over 5 months and published on itch.io with 100+ downloads.",
-      technologies: ["C++", "SFML", "Game Design", "Object-Oriented Programming"],
-      link: "https://lucaswehr.itch.io/the-last-paladin",
-      github: "https://github.com/lucaswehr/The-Last-Paladin",
-      image: "/Portfolio-Wehr/images/Idle.png",
-      isImage: true
-    },
-    {
-      id: 4,
       title: "Home Editor",
       description: "Created a home editor which is a Unity floor plan prototyping tool I built that lets users place walls and automatically detect rooms from the layout. The core system represents wall endpoints as a graph and walks that graph using a clockwise traversal algorithm to find closed loops, which are then reconstructed into polygonal room shapes. ",
       technologies: ["C#", "Unity", "Object-Oriented Programming"],
@@ -61,10 +61,17 @@ export const portfolioData = {
   experience: [
     {
       id: 1,
+      position: "Software Engineer Intern",
+      company: "Schweitzer Engineering Laboratories (SEL)",
+      duration: "Apr. 2026 – Present",
+      description: "Develop and maintain six internal applications using C#, .NET, React, and TypeScript for manufacturing operations across six global sites. Support software used by 1,000+ employees, resolve defects across frontend, backend, and API layers, and deliver site-specific features. Improved a high-volume data-loading workflow from about 60 seconds to 1–2 seconds for 1,000+ items by implementing pagination. Own changes through testing, code review, approvals, and production deployment.",
+    },
+    {
+      id: 2,
       position: "Web Developer Intern",
-      company: "Small Development Team (Remote/Pullman, WA)",
-      duration: "Jan 2026 - May 2026",
-      description: "Maintain and extend a production React-based application acquired by the university. Collaborate with engineering team using Agile development cycle. Implement features and bug fixes for an AI-powered scheduling chatbot. Currently tested by 120 freshman with planned rollout to 400–500+ users in full production.",
+      company: "Small Development Team · Remote / Pullman, WA",
+      duration: "Jan. 2026 – May 2026",
+      description: "Maintained and extended a production React scheduling application acquired by the university for $5,000. Collaborated with a small team through sprints, stand-ups, and code reviews, building features for an AI chatbot that turns student conversations into structured weekly schedules. Tested by 120 freshmen, with a planned rollout to 400–500+ users.",
     },
   ],
   
@@ -73,7 +80,7 @@ export const portfolioData = {
       id: 1,
       school: "Washington State University",
       degree: "Bachelor of Software Engineering",
-      year: "In Progress",
+      year: "May 2028",
       details: "GPA: 3.9",
     },
   ],
