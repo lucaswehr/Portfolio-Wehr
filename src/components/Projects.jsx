@@ -60,14 +60,20 @@ export default function Projects() {
                     ))}
                   </div>
                   
-                  <div className="flex gap-4 flex-wrap">
-                    <a href={project.link} className="text-gray-900 hover:text-gray-600 transition font-medium underline underline-offset-2 hover:no-underline">
-                      View Project
-                    </a>
-                    <a href={project.github} className="text-gray-900 hover:text-gray-600 transition font-medium underline underline-offset-2 hover:no-underline">
-                      Source Code
-                    </a>
-                  </div>
+                  {(project.link || project.github) && (
+                    <div className="flex gap-4 flex-wrap">
+                      {project.link && (
+                        <a href={project.link} className="text-gray-900 hover:text-gray-600 transition font-medium underline underline-offset-2 hover:no-underline">
+                          View Project
+                        </a>
+                      )}
+                      {project.github && (
+                        <a href={project.github} className="text-gray-900 hover:text-gray-600 transition font-medium underline underline-offset-2 hover:no-underline">
+                          Source Code
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             </article>

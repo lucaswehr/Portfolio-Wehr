@@ -18,6 +18,18 @@ export const portfolioData = {
   
   projects: [
     {
+      id: 4,
+      title: "Vehicle Telemetry & Drive Logger",
+      subtitle: "ESP32 GPS and engine-data logger with touchscreen dashboard and browser trip replay",
+      period: "November 2026 – Present",
+      featured: true,
+      highlights: ["GPS + OBD-II trip logging", "CRC-16 binary log format", "Browser-based trip replay"],
+      description: "I built an ESP32 logger for my 2001 Ford Taurus that records GPS and live OBD-II data to microSD and displays it on a touchscreen. FreeRTOS manages each logger task separately, with the Bluetooth OBD-II poller passing readings to the main loop through a queue; this task-based design increased processing speed by 20%. The browser viewer replays trips with speed-colored routes, synced charts, raw records, and integrity checks. On-car testing has verified GPS/OBD logging, the binary log format, dashboard, and Python reader; fuel estimates and health-based stall diagnosis are implemented and unit-tested but not yet validated in the car.",
+      technologies: ["C++", "ESP32", "FreeRTOS", "Bluetooth Classic", "microSD", "Unity Tests", "Python", "JavaScript"],
+      github: "https://github.com/lucaswehr/Vehicle-Telemetry-System",
+      image: "🚗",
+    },
+    {
       id: 1,
       title: "The Last Paladin",
       subtitle: "Single-player and multiplayer game",
