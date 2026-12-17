@@ -42,6 +42,14 @@ export default function Projects() {
                       : project.description}
                   </p>
 
+                  {project.bullets && (
+                    <ul className="list-disc pl-5 mb-6 space-y-2 text-gray-700 leading-relaxed">
+                      {project.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
+
                   {project.highlights && (
                     <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
                       {project.highlights.map((highlight) => (
