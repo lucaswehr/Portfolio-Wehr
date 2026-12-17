@@ -18,7 +18,15 @@ export default function About() {
                     <div key={job.id}>
                       <p className="font-semibold text-gray-900">{job.position}</p>
                       <p className="text-gray-600 text-sm mt-1">{job.company} • {job.duration}</p>
-                      <p className="text-gray-700 mt-3">{job.description}</p>
+                      {job.bullets ? (
+                        <ul className="list-disc pl-5 mt-3 space-y-2 text-gray-700">
+                          {job.bullets.map((bullet) => (
+                            <li key={bullet}>{bullet}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-gray-700 mt-3">{job.description}</p>
+                      )}
                     </div>
                   ))}
                 </div>
