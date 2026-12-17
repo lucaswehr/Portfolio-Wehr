@@ -1,7 +1,7 @@
 export const portfolioData = {
   name: "Lucas Wehr",
   title: "Software Engineering Student | Full-Stack & Game Developer",
-  email: "lucas.wehr@wsu.edu",
+  email: "lucas.wehr26@gmail.com",
   phone: "509-601-0556",
   location: "Pullman, WA",
   bio: "Software Engineering student at Washington State University with a 3.9 GPA. I build production full-stack applications and modular C++ games, with features shipped to more than 1,000 employees. Seeking a Summer 2027 Software Engineering Internship.",
